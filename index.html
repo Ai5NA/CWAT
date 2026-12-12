@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>CWAT 8.1</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>CWAT 8.2</title><style>
 *{box-sizing:border-box}body{background:#000;color:white;color-scheme:dark;font:16px system-ui;margin:0}main{max-width:580px;margin:auto;padding:16px}header,.spread{display:flex;justify-content:space-between;align-items:center}small,p{color:#bbb}h2{margin:4px}button{cursor:pointer;touch-action:manipulation;font:inherit;color:white}button:disabled{opacity:.6;cursor:default}.control{background:#397b60;border:0;border-radius:30px;padding:14px 8px;font-weight:600;width:100%;max-width:240px;min-height:50px}.card{border:5px solid #D4AF37;border-radius:16px;padding:12px 16px 20px;text-align:center;position:relative}.setting{margin-top:24px;padding:16px 10px 20px;border:1px solid #444;border-radius:12px}.slider{appearance:none;width:100%;height:12px;border:1px solid #777;border-radius:10px;margin:18px 0 12px}.slider::-webkit-slider-thumb{appearance:none;width:30px;height:30px;border-radius:50%;background:#397b60;border:3px solid white}.slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#397b60;border:3px solid white}.scale{display:flex;justify-content:space-between;padding:0 15px}.tick{width:0;display:flex;flex-direction:column;align-items:center;font-size:11px;white-space:nowrap}.tick:before{content:'';width:2px;height:10px;background:#aaa;margin-bottom:5px}.choice{height:100px;min-width:0;border:4px solid black;border-radius:14px;background:black;color:white;font-weight:750;overflow-wrap:anywhere}.choice:disabled{opacity:1}.hidden,.hidden *{visibility:hidden!important}.slot{width:36px;height:38px;border:1.5px solid #D4AF37;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:750}.tile{flex:1;max-width:65px;min-width:0;height:66px;background:#151515;border:2px solid #888;border-radius:10px;font-size:30px;font-weight:800;padding:0}.used{visibility:hidden}.mini{background:#171717;border:1px solid #666;border-radius:18px;padding:8px 18px;font-size:14px}.center{display:flex;justify-content:center;gap:8px}.green{color:#66b493}#pattern{height:64px;overflow:auto;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:12px 16px}#status{height:64px;display:flex;align-items:center;justify-content:center;font-size:14px;color:white}#status.feedback{font-size:42px}#time{height:28px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#D4AF37}.zero{position:relative;display:inline-block}.zero:after{content:'';position:absolute;left:50%;top:22%;height:56%;width:.07em;background:currentColor;transform:translateX(-50%) rotate(32deg)}.capitalI{display:inline-block;width:.52em;height:.72em;position:relative;background:linear-gradient(currentColor,currentColor) center/.11em 100% no-repeat}.capitalI:before,.capitalI:after{content:'';position:absolute;left:0;width:100%;height:.11em;background:currentColor}.capitalI:before{top:0}.capitalI:after{bottom:0}
 #geoReward{min-height:136px;height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:8px 0}#geoHeading{display:flex;align-items:center;justify-content:center;gap:9px}#geoFlag{width:auto;max-width:65px;height:auto;max-height:38px;object-fit:contain;border-radius:3px}#geoMap{display:block;width:100%;height:auto;aspect-ratio:2/1;flex:none;max-height:220px}#geoReward strong{font-size:16px}#geoReward[hidden],#geoFlag[hidden],#geoMap[hidden]{display:none}#geoCategory{font-size:13px;color:#bbb}
 #play{background:transparent;display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 8px;vertical-align:middle}#play svg{display:block;flex-shrink:0}#play:focus-visible{outline:3px solid white;outline-offset:3px}
@@ -81,7 +81,18 @@ header small{color:white}
 #labStatus:empty{display:none}
 #labStatus{margin-bottom:0}
 @media(prefers-reduced-motion:no-preference){.lab-tile,.lab-listen button{transition:background-color .16s,border-color .16s}}
-</style></head><body><main><header><strong>Audio flashcards</strong><small>Version 8.1</small></header><div id="training"><h4 id="active" class="green" style="text-align:center"></h4><div class="spread" style="text-align:center;margin:14px 0 18px"><div id="accuracy"><small>Accuracy</small><h2 id="acc">—</h2></div><div id="studyStars" hidden role="img"></div><div><small id="countLabel">Answered</small><h2 id="count">0</h2></div><div id="average"><small>Avg. recall</small><h2 id="avg">—</h2></div></div><div class="card"><div id="playDock" style="display:none"></div><div id="time"></div><button id="play" class="control" type="button" aria-label="Play or replay Morse" title="Play or replay Morse"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M40 15 A18 18 0 1 0 42 27" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M40 5 V15 H30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 15 L33 24 L20 33 Z" fill="currentColor"/></svg></button><div id="geoRewardSlot"><div id="geoReward" hidden><span id="geoCategory"></span><div id="geoHeading"><img id="geoFlag" hidden alt=""><strong id="geoName"></strong></div><svg id="geoMap" hidden viewBox="0 0 720 360" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div></div><div id="status" aria-live="polite"></div><div id="pattern"></div><div id="keys" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 16px;height:100px"></div><div id="scramble"><div id="scrambleContent"><small>Your answer</small><div id="slots" class="center" style="height:38px;margin-top:8px"></div><small style="display:block;margin:18px 0 8px">Tap characters in the correct order</small><div id="tiles" class="center" style="height:66px"></div></div><div class="center" style="margin:12px 0 16px"><button id="undo" class="mini">↶ Undo</button><button id="clear" class="mini">Clear</button></div></div><p id="studyIntro" hidden>Skill - Become familiar with only the sound of Morse code characters.  Replay the flashcard multiple times to until you are familiar and comfortable with the sound of the Morse code.  Association of the meaning of the Morse code sounds will come later -that is a later skill.  Right now, we just want to focus on how Morse code sounds.  Listening to Morse code on the bands is good, too.</p><div id="studyControls" hidden><div id="studyReplay"></div><div id="studyNav">
+#simonIntro{text-align:left;line-height:1.5}
+#simonTop,#simonNav{display:flex;justify-content:space-between;align-items:center}
+#simonProgress{text-align:left;display:grid;gap:2px}
+#simonCount{font-size:1.35rem}
+#simonKey{display:block;width:clamp(126px,42vw,180px);aspect-ratio:1;margin:12px auto 0;border:4px solid #85d8ae;border-radius:50%;background:#27784f;box-shadow:0 5px 0 #14472e;touch-action:none;user-select:none;-webkit-user-select:none}
+#simonKey.held{background:#4fbb7d;transform:translateY(4px);box-shadow:0 1px 0 #14472e}
+#simonKey[aria-disabled=true]{opacity:.55;cursor:default}
+#simonStatus{min-height:1.5em;margin:12px 0 0}
+.simon-icon{width:48px;height:48px;padding:8px;border:0;background:transparent}
+.simon-icon svg{display:block;width:100%;height:100%;fill:currentColor}
+#simon button:focus-visible{outline:2px solid white;outline-offset:3px}
+</style></head><body><main><header><strong>Audio flashcards</strong><small>Version 8.2</small></header><div id="training"><h4 id="active" class="green" style="text-align:center"></h4><div class="spread" style="text-align:center;margin:14px 0 18px"><div id="accuracy"><small>Accuracy</small><h2 id="acc">—</h2></div><div id="studyStars" hidden role="img"></div><div><small id="countLabel">Answered</small><h2 id="count">0</h2></div><div id="average"><small>Avg. recall</small><h2 id="avg">—</h2></div></div><div class="card"><div id="playDock" style="display:none"></div><div id="time"></div><button id="play" class="control" type="button" aria-label="Play or replay Morse" title="Play or replay Morse"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M40 15 A18 18 0 1 0 42 27" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M40 5 V15 H30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 15 L33 24 L20 33 Z" fill="currentColor"/></svg></button><div id="geoRewardSlot"><div id="geoReward" hidden><span id="geoCategory"></span><div id="geoHeading"><img id="geoFlag" hidden alt=""><strong id="geoName"></strong></div><svg id="geoMap" hidden viewBox="0 0 720 360" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div></div><div id="status" aria-live="polite"></div><div id="pattern"></div><div id="keys" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 16px;height:100px"></div><div id="scramble"><div id="scrambleContent"><small>Your answer</small><div id="slots" class="center" style="height:38px;margin-top:8px"></div><small style="display:block;margin:18px 0 8px">Tap characters in the correct order</small><div id="tiles" class="center" style="height:66px"></div></div><div class="center" style="margin:12px 0 16px"><button id="undo" class="mini">↶ Undo</button><button id="clear" class="mini">Clear</button></div></div><p id="studyIntro" hidden>Skill - Become familiar with only the sound of Morse code characters.  Replay the flashcard multiple times to until you are familiar and comfortable with the sound of the Morse code.  Association of the meaning of the Morse code sounds will come later -that is a later skill.  Right now, we just want to focus on how Morse code sounds.  Listening to Morse code on the bands is good, too.</p><div id="studyControls" hidden><div id="studyReplay"></div><div id="studyNav">
 <button id="studyPrev" type="button" aria-label="Previous flashcard"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24 21 7v10h24v14H21v10z"/></svg></button>
 <button id="studyNext" type="button" aria-label="Next flashcard"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M45 24 27 7v10H3v14h24v10z"/></svg></button>
 </div></div></div></div>
@@ -134,8 +145,29 @@ header small{color:white}
   </div>
   <p id="labStatus" role="status"></p>
 </section>
+<section class="card" id="simon" hidden aria-labelledby="simonTitle">
+  <h2 id="simonTitle" tabindex="-1">Simon Says Morse</h2>
+  <div id="simonIntro">
+    <p>Hear a Morse rhythm, then play it back by ear.</p>
+    <p>Tap the green key for short sounds and hold it for long sounds. Leave a larger gap between characters. On a keyboard, focus the key and use Space or Enter.</p>
+    <p>Pause after your last press. A match moves you to the next card. If the rhythm differs, the challenge plays again. Use Replay to hear it on demand or the arrows to move between cards.</p>
+    <button type="button" id="simonStart" class="control">Start game</button>
+  </div>
+  <div id="simonPractice" hidden>
+    <div id="simonTop">
+      <div id="simonProgress"><small>Matched</small><strong id="simonCount"></strong><small id="simonPosition"></small></div>
+      <button class="simon-icon" type="button" id="simonReplay" aria-label="Replay challenge"></button>
+    </div>
+    <button type="button" id="simonKey" aria-label="Morse key. Tap for a short sound or hold for a long sound."></button>
+    <p id="simonStatus" role="status"></p>
+    <div id="simonNav">
+      <button class="simon-icon" type="button" id="simonPrev" aria-label="Previous flashcard"></button>
+      <button class="simon-icon" type="button" id="simonNext" aria-label="Next flashcard"></button>
+    </div>
+  </div>
+</section>
 <div class="setting"><label class="spread" for="gameSelect">Sound-First Games <strong class="green" id="gameLabel">Off</strong></label>
-  <input class="slider" id="gameSelect" type="range" min="0" max="2" step="1" value="0">
+  <input class="slider" id="gameSelect" type="range" min="0" max="3" step="1" value="0">
   <div class="scale" id="gameScale"></div>
   <div id="focusSettings"><label class="spread" for="focusCharacter">Focus Character <strong class="green" id="focusLabel">A</strong></label>
     <input class="slider" id="focusCharacter" type="range" min="0" max="35" step="1" value="0" aria-describedby="focusHelp">
@@ -150,7 +182,7 @@ header small{color:white}
 <div class="setting"><label class="spread" for="level">Difficulty level <strong class="green" id="levelLabel"></strong></label><input class="slider" id="level" type="range" min="0" max="11" step="1" value="3"><div class="scale" id="levelScale"></div><div style="text-align:center;min-height:112px;margin-top:20px"><strong class="green" id="levelName"></strong><p id="description"></p><strong id="examples"></strong></div></div><div class="setting"><label class="spread" for="speed">Character speed <strong class="green" id="speedLabel"></strong></label><input class="slider" id="speed" type="range" min="10" max="35" step="5" value="20"><div class="scale" id="speedScale"></div>
 <div id="spacingSettings"><label class="spread" for="spacing">Character spacing <strong class="green" id="spacingLabel"></strong></label>
 <input class="slider" id="spacing" type="range" min="0" max="3" step="0.5" value="0" aria-describedby="spacingHelp">
-<div class="scale" id="spacingScale"></div><small id="spacingHelp">Extra pause between characters, in seconds.</small></div></div><div class="setting"><label class="spread" for="freq">Audio frequency <strong class="green" id="freqLabel"></strong></label><input class="slider" id="freq" type="range" min="400" max="900" step="50" value="600"><div class="scale" id="freqScale"></div></div><p style="font-size:12px">Twelve training levels (0, 0.1, 0.2, and 1–9). Level 0.1 focuses on sound. Level 0.2 reveals the Morse spelling after playback. Use the arrows to move between cards. Selecting a level starts playback automatically (subject to browser audio permissions). Answers hidden during every playback. Recall timing starts after first transmission and continues through replays. Visual spelling appears after second playback except in Level 0, where the spelling is the answer. Correct answers advance after one second (five seconds in Level 9 to enjoy the map and flag); incorrect choices can be retried immediately. Level 8 measures the entire sequence. Adaptive practice and separate session statistics; statistics are not permanently stored. Practice call signs are generated, not verified. Level 9 uses U.S. and Canadian postal abbreviations, ISO two-letter country and territory codes plus Kosovo (XK). Map boundaries: Natural Earth v5.1.2 (public domain), hosted locally. Flag images: Flagpedia/FlagCDN and Wikimedia Commons; internet access required.</p><details><summary>Study deck sources</summary><p>Two-, four- and five-letter words are adapted from <a href="https://github.com/hermitdave/FrequencyWords">Hermit Dave’s FrequencyWords (OpenSubtitles 2018)</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The words were filtered by length and curated for practice. Three-letter words are selected using <a href="https://www.norvig.com/ngrams/">Peter Norvig’s word-frequency data</a>. CW abbreviations are selected from <a href="https://en.wikipedia.org/wiki/Morse_code_abbreviations">Morse code abbreviations</a> and common Q signals.</p></details><footer style="text-align:center;color:#D4AF37;font-size:13px"><h2>CWAT</h2>CW Automaticity Trainer · Version 8.1<p>Developed by AI5NA in collaboration with ChatGPT</p>Hear. Recognize. Remember. Reconstruct. Master.<p>73 — Happy practicing! 📻</p></footer></main><script>
+<div class="scale" id="spacingScale"></div><small id="spacingHelp">Extra pause between characters, in seconds.</small></div></div><div class="setting"><label class="spread" for="freq">Audio frequency <strong class="green" id="freqLabel"></strong></label><input class="slider" id="freq" type="range" min="400" max="900" step="50" value="600"><div class="scale" id="freqScale"></div></div><p style="font-size:12px">Twelve training levels (0, 0.1, 0.2, and 1–9). Level 0.1 focuses on sound. Level 0.2 reveals the Morse spelling after playback. Use the arrows to move between cards. Selecting a level starts playback automatically (subject to browser audio permissions). Answers hidden during every playback. Recall timing starts after first transmission and continues through replays. Visual spelling appears after second playback except in Level 0, where the spelling is the answer. Correct answers advance after one second (five seconds in Level 9 to enjoy the map and flag); incorrect choices can be retried immediately. Level 8 measures the entire sequence. Adaptive practice and separate session statistics; statistics are not permanently stored. Practice call signs are generated, not verified. Level 9 uses U.S. and Canadian postal abbreviations, ISO two-letter country and territory codes plus Kosovo (XK). Map boundaries: Natural Earth v5.1.2 (public domain), hosted locally. Flag images: Flagpedia/FlagCDN and Wikimedia Commons; internet access required.</p><details><summary>Study deck sources</summary><p>Two-, four- and five-letter words are adapted from <a href="https://github.com/hermitdave/FrequencyWords">Hermit Dave’s FrequencyWords (OpenSubtitles 2018)</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The words were filtered by length and curated for practice. Three-letter words are selected using <a href="https://www.norvig.com/ngrams/">Peter Norvig’s word-frequency data</a>. CW abbreviations are selected from <a href="https://en.wikipedia.org/wiki/Morse_code_abbreviations">Morse code abbreviations</a> and common Q signals.</p></details><footer style="text-align:center;color:#D4AF37;font-size:13px"><h2>CWAT</h2>CW Automaticity Trainer · Version 8.2<p>Developed by AI5NA in collaboration with ChatGPT</p>Hear. Recognize. Remember. Reconstruct. Master.<p>73 — Happy practicing! 📻</p></footer></main><script>
 const $=id=>document.getElementById(id),alphabet=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],digits=[...'0123456789'];
 const morse=Object.fromEntries([...alphabet,...digits].map((c,i)=>[c,('.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --.. ----- .---- ..--- ...-- ....- ..... -.... --... ---.. ----.').split(' ')[i]]));Object.assign(morse,{'.':'.-.-.-',',':'--..--','?':'..--..',"'":'.----.','!':'-.-.--','/':'-..-.','(':'-.--.',')':'-.--.-','&':'.-...',':':'---...',';':'-.-.-.','=':'-...-','+':'.-.-.','-':'-....-','_':'..--.-','"':'.-..-.','$':'...-..-','@':'.--.-.'});
 const rand=a=>a[Math.floor(Math.random()*a.length)],unique=a=>[...new Set(a)];function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -367,15 +399,17 @@ function updateConcentrationSettings(event) {
 let concentrationRound;
 
 function setGameMode(mode) {
+  resetSimonInput();
   gameMode = mode;
   $('training').hidden = mode !== 0;
   $('concentration').hidden = mode !== 1;
   $('morseLab').hidden = mode !== 2;
-  $('focusSettings').hidden = mode === 2;
-  $('characterCountSettings').hidden = mode === 2;
+  $('simon').hidden = mode !== 3;
+  $('focusSettings').hidden = mode >= 2;
+  $('characterCountSettings').hidden = mode >= 2;
   $('gameSelect').value = mode;
   slider('gameSelect','gameLabel','');
-  const labels = ['Off', '1 · Morse Concentration Game', '2 · ChatGPT’s Morse Concentration Game'];
+  const labels = ['Off', '1 · Morse Concentration Game', '2 · ChatGPT’s Morse Concentration Game', '3 · Simon Says Morse'];
   $('gameLabel').textContent = labels[mode];
   $('gameSelect').setAttribute('aria-valuetext', labels[mode]);
   concentrationRound = null;
@@ -700,15 +734,200 @@ $('labStart').onclick = () => startLabRound();
 for (const button of $('labCheck').querySelectorAll('[data-listen]')) button.onclick = () => listenLabSignal(button);
 for (const button of $('labCheck').querySelectorAll('[data-answer]')) button.onclick = () => answerLabQuestion(Number(button.dataset.answer));
 
+let simonStarted = false;
+let simonIndex = 0;
+let simonListening = false;
+let simonUnit = 60;
+let simonSpacing = 0;
+let simonPress = null;
+let simonMarks = [];
+let simonTimer;
+const simonMatched = new Set();
+const simonKey = $('simonKey');
+
+function resetSimonInput() {
+  clearTimeout(simonTimer);
+  stopSimonTone();
+  simonPress = null;
+  simonMarks = [];
+  simonKey.classList.remove('held');
+}
+
+function stopSimonTone() {
+  if (!simonPress?.oscillator) return;
+  const { oscillator, gain } = simonPress;
+  const now = ctx.currentTime;
+  gain.gain.cancelScheduledValues(now);
+  gain.gain.setTargetAtTime(0, now, .004);
+  oscillator.stop(now + .02);
+}
+
+function updateSimonControls() {
+  $('simonCount').textContent = simonMatched.size + '/' + studyDeck.length;
+  $('simonPosition').textContent = 'Card ' + (simonIndex + 1) + ' of ' + studyDeck.length;
+  $('simonPrev').disabled = simonIndex === 0;
+  $('simonNext').disabled = simonIndex === studyDeck.length - 1;
+  // Keep keyboard focus on the key as the next challenge starts.
+  simonKey.setAttribute('aria-disabled', String(simonListening));
+}
+
+function startSimon() {
+  simonStarted = true;
+  $('simonIntro').hidden = true;
+  $('simonPractice').hidden = false;
+  simonKey.focus();
+  playSimonChallenge();
+}
+
+function openSimon() {
+  stopPlayback();
+  roundToken++;
+  setGameMode(3);
+  if (simonStarted) startSimon();
+  else $('simonTitle').focus();
+}
+
+async function playSimonChallenge() {
+  stopPlayback();
+  resetSimonInput();
+  const token = playToken;
+  simonListening = true;
+  updateSimonControls();
+  $('simonStatus').textContent = 'Listen…';
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state !== 'running') await ctx.resume();
+    if (token !== playToken || gameMode !== 3) return;
+    if (ctx.state !== 'running') throw new Error('Audio unavailable');
+    const speed = Number($('speed').value);
+    const spacing = Number($('spacing').value);
+    simonUnit = 1200 / speed;
+    simonSpacing = spacing * 1000;
+    const last = scheduleMorse(studyDeck[simonIndex], speed, Number($('freq').value), spacing);
+    last.onended = () => {
+      if (token !== playToken || gameMode !== 3) return;
+      activeOscillators = [];
+      simonListening = false;
+      updateSimonControls();
+      $('simonStatus').textContent = 'Your turn';
+    };
+  } catch {
+    if (token !== playToken || gameMode !== 3) return;
+    $('simonStatus').textContent = 'Tap Replay to enable audio.';
+  }
+}
+
+function moveSimon(step) {
+  if (gameMode !== 3 || !simonStarted) return;
+  const index = simonIndex + step;
+  if (index < 0 || index >= studyDeck.length) return;
+  simonIndex = index;
+  playSimonChallenge();
+}
+
+function simonRhythmMatches(item, marks, nominalUnit) {
+  const expected = [...item].flatMap((character, index) =>
+    [...morse[character]].map((mark, offset) => ({units:mark === '.' ? 1 : 3, boundary:index > 0 && offset === 0}))
+  );
+  if (marks.length !== expected.length || marks.some(mark => mark.duration < 20)) return false;
+  const estimates = marks.map((mark, index) => mark.duration / expected[index].units).sort((a, b) => a - b);
+  const middle = Math.floor(estimates.length / 2);
+  const unit = expected.some(mark => mark.units !== expected[0].units)
+    ? (estimates[middle] + estimates[Math.floor((estimates.length - 1) / 2)]) / 2
+    : nominalUnit;
+  return marks.every((mark, index) => {
+    const target = expected[index];
+    const ratio = mark.duration / (unit * target.units);
+    if (ratio < .55 || ratio > 1.75) return false;
+    if (index === 0) return true;
+    const gap = mark.start - marks[index - 1].end;
+    return target.boundary ? gap >= 2 * unit : gap < 2 * unit;
+  });
+}
+
+function checkSimonRhythm() {
+  if (gameMode !== 3 || simonPress || simonListening) return;
+  if (!simonRhythmMatches(studyDeck[simonIndex], simonMarks, simonUnit)) {
+    playSimonChallenge();
+    return;
+  }
+  simonMatched.add(simonIndex);
+  resetSimonInput();
+  updateSimonControls();
+  if (simonIndex < studyDeck.length - 1) {
+    moveSimon(1);
+  } else {
+    $('simonStatus').textContent = simonMatched.size === studyDeck.length
+      ? 'Deck complete. FB 73!' : 'Last card matched. Use the left arrow to revisit earlier cards.';
+  }
+}
+
+function pressSimonKey(source) {
+  if (gameMode !== 3 || !simonStarted || simonListening || simonPress || ctx?.state !== 'running') return false;
+  clearTimeout(simonTimer);
+  const oscillator = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const now = ctx.currentTime;
+  oscillator.frequency.value = Number($('freq').value);
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(.22, now + .006);
+  oscillator.connect(gain);
+  gain.connect(ctx.destination);
+  oscillator.start(now);
+  simonPress = {source, start:performance.now(), oscillator, gain};
+  simonKey.classList.add('held');
+  return true;
+}
+
+function releaseSimonKey(source) {
+  if (!simonPress || simonPress.source !== source) return;
+  const end = performance.now();
+  const start = simonPress.start;
+  stopSimonTone();
+  simonPress = null;
+  simonKey.classList.remove('held');
+  simonMarks.push({start, end, duration:end - start});
+  const expectedMarks = [...studyDeck[simonIndex]].reduce((total, character) => total + morse[character].length, 0);
+  // A longer idle window leaves room to key a letter gap in multi-character cards.
+  const pause = simonMarks.length >= expectedMarks ? 450 : Math.max(650, simonSpacing + 7 * simonUnit);
+  simonTimer = setTimeout(checkSimonRhythm, pause);
+}
+
+$('simonStart').onclick = startSimon;
+$('simonReplay').append($('play').querySelector('svg').cloneNode(true));
+$('simonReplay').onclick = playSimonChallenge;
+$('simonPrev').append($('studyPrev').querySelector('svg').cloneNode(true));
+$('simonNext').append($('studyNext').querySelector('svg').cloneNode(true));
+$('simonPrev').onclick = () => moveSimon(-1);
+$('simonNext').onclick = () => moveSimon(1);
+simonKey.onpointerdown = event => {
+  if (event.button !== 0 || !pressSimonKey(event.pointerId)) return;
+  simonKey.setPointerCapture(event.pointerId);
+};
+simonKey.onpointerup = event => releaseSimonKey(event.pointerId);
+simonKey.onpointercancel = simonKey.onlostpointercapture = event => {
+  if (simonPress?.source === event.pointerId) resetSimonInput();
+};
+simonKey.oncontextmenu = event => event.preventDefault();
+simonKey.onkeydown = event => {
+  if (event.code !== 'Space' && event.code !== 'Enter') return;
+  event.preventDefault();
+  if (!event.repeat) pressSimonKey(event.code);
+};
+simonKey.onkeyup = event => releaseSimonKey(event.code);
+simonKey.onblur = () => { if (simonPress) resetSimonInput(); };
+window.addEventListener('blur', () => { if (gameMode === 3) resetSimonInput(); });
+
 $('gameSelect').oninput = () => {
   const game = Number($('gameSelect').value);
-  if (game === 2) openLab();
+  if (game === 3) openSimon();
+  else if (game === 2) openLab();
   else if (game === 1) openConcentration();
   else levelChange();
 };
 $('startConcentration').onclick = () => startConcentration();
 $('replayConcentration').onclick = () => startConcentration();
-scale('gameScale',['Off',1,2]);
+scale('gameScale',['Off',1,2,3]);
 scale('focusScale',focusCharacters.map((character, index) =>
   index % 5 === 0 ? character : ''
 ));
